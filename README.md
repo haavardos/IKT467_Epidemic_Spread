@@ -12,12 +12,12 @@ for running experiments.
 
 ## Project Structure
 
-agent.py # PersonAgent with SEIR
-model.py # SchoolModel, classroom layout, mixing logic
-intervention.py # Mask and distancing interventions
-viz.py # Solara/Mesa interactive run
-demo.py # Experiments and scenario runner
-requirements.txt # Dependencies
+- agent.py # PersonAgent with SEIR
+- model.py # SchoolModel, classroom layout, mixing logic
+- intervention.py # Mask and distancing interventions
+- viz.py # Solara/Mesa interactive run
+- demo.py # Experiments and scenario runner
+- requirements.txt # Dependencies
 
 ## Running the Visualization
 
