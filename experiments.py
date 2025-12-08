@@ -13,7 +13,7 @@ os.makedirs(f"{RESULTS_DIR}/test3_timing", exist_ok=True)
 # Baseline parameters
 BASELINE = {
     "students_per_class": 20,
-    "beta": 0.08, 
+    "beta": 0.075, 
     "gamma": 0.1,
     "incubation_days": 2,
     "initial_infected": 2,
@@ -29,7 +29,7 @@ BASELINE_MULTICLASS = {
 }
 
 # Cross-class mixing rate
-MIXING_RATE = 0.05
+MIXING_RATE = 0.06
 
 
 def run_scenario(name, model, steps=100):
@@ -64,7 +64,6 @@ def run_scenario(name, model, steps=100):
         results["infectious"].append(I)
         results["recovered"].append(R)
         results["total_infected"].append(model.num_students - S)
-
     # Final statistics
     final = model.datacollector.get_model_vars_dataframe().iloc[-1]
     attack_rate = int(final["Recovered"]) / model.num_students * 100
@@ -75,7 +74,7 @@ def run_scenario(name, model, steps=100):
     return results
 
 
-def plot_single_seir(results, title, filename):
+def plot_single_seir(results, title, filename,intervention_day=None):
     """Plot SEIR curve for a single scenario"""
     fig, ax = plt.subplots(1, 1, figsize=(10, 6))
     
@@ -87,7 +86,9 @@ def plot_single_seir(results, title, filename):
             label="Infectious", color="#ff0000", linewidth=2.5)
     ax.plot(results["step"], results["recovered"], 
             label="Recovered", color="#2ca02c", linewidth=2.5)
-    
+    if intervention_day is not None:
+        ax.axvline(x=intervention_day, linestyle='--', color='gray', 
+                   linewidth=2, alpha=0.7, label=f'Intervention starts (day {intervention_day})')
     ax.set_title(title, fontweight="bold", fontsize=13)
     ax.set_xlabel("Day", fontsize=11)
     ax.set_ylabel("Number of Students", fontsize=11)
@@ -165,7 +166,7 @@ def test1_single_classroom():
     results2 = run_scenario("T2: Masks", model2)
     results_dict["T2: Masks"] = results2
     plot_single_seir(results2, "T2: Masks Only (from day 3)", 
-                     f"{RESULTS_DIR}/test1_single_classroom/t2_masks.png")
+                     f"{RESULTS_DIR}/test1_single_classroom/t2_masks.png",  intervention_day=3)
     
     # T3: Distancing
     model3 = SchoolModel(**BASELINE, num_classes=1, cross_class_mixing_rate=0.0, vaccination_rate=0.0)
@@ -173,7 +174,7 @@ def test1_single_classroom():
     results3 = run_scenario("T3: Distancing", model3)
     results_dict["T3: Distancing"] = results3
     plot_single_seir(results3, "T3: Distancing Only (from day 3)", 
-                     f"{RESULTS_DIR}/test1_single_classroom/t3_distancing.png")
+                     f"{RESULTS_DIR}/test1_single_classroom/t3_distancing.png",intervention_day=3)
     
     # T4: Vaccination
     model4 = SchoolModel(**BASELINE, num_classes=1, cross_class_mixing_rate=0.0, vaccination_rate=0.0,
@@ -181,7 +182,7 @@ def test1_single_classroom():
     results4 = run_scenario("T4: Vaccination", model4)
     results_dict["T4: Vaccination"] = results4
     plot_single_seir(results4, "T4: Vaccination Only (from day 3)", 
-                     f"{RESULTS_DIR}/test1_single_classroom/t4_vaccination.png")
+                     f"{RESULTS_DIR}/test1_single_classroom/t4_vaccination.png",intervention_day=3)
     
     # Combined plot
     plot_seir_comparison(results_dict, "Test 1: Single Classroom - Individual Interventions",
@@ -230,7 +231,7 @@ def test2_all_combinations():
         "recovered": data["Recovered"].tolist(),
     }
     plot_single_seir(results_dict["C2: Masks Only"], "C2: Masks Only (from day 3)",
-                     f"{RESULTS_DIR}/test2_all_combinations/c2_masks_only.png")
+                     f"{RESULTS_DIR}/test2_all_combinations/c2_masks_only.png",intervention_day=3)
     
     # C3: Distancing only
     print("\n[C3] Distancing Only")
@@ -248,7 +249,7 @@ def test2_all_combinations():
         "recovered": data["Recovered"].tolist(),
     }
     plot_single_seir(results_dict["C3: Distancing Only"], "C3: Distancing Only (from day 3)",
-                     f"{RESULTS_DIR}/test2_all_combinations/c3_distancing_only.png")
+                     f"{RESULTS_DIR}/test2_all_combinations/c3_distancing_only.png",intervention_day=3)
     
     # C4: Vaccination only
     print("\n[C4] Vaccination Only")
@@ -266,7 +267,7 @@ def test2_all_combinations():
         "recovered": data["Recovered"].tolist(),
     }
     plot_single_seir(results_dict["C4: Vaccination Only"], "C4: Vaccination",
-                     f"{RESULTS_DIR}/test2_all_combinations/c4_vaccination_only.png")
+                     f"{RESULTS_DIR}/test2_all_combinations/c4_vaccination_only.png",intervention_day=3)
     
     # C5: Masks + Distancing
     print("\n[C5] Masks + Distancing")
@@ -285,7 +286,7 @@ def test2_all_combinations():
         "recovered": data["Recovered"].tolist(),
     }
     plot_single_seir(results_dict["C5: Masks + Distancing"], "C5: Masks + Distancing (from day 3)",
-                     f"{RESULTS_DIR}/test2_all_combinations/c5_masks_distancing.png")
+                     f"{RESULTS_DIR}/test2_all_combinations/c5_masks_distancing.png",intervention_day=3)
     
     # C6: Masks + Vaccination
     print("\n[C6] Masks + Vaccination")
@@ -304,7 +305,7 @@ def test2_all_combinations():
         "recovered": data["Recovered"].tolist(),
     }
     plot_single_seir(results_dict["C6: Masks + Vaccination"], "C6: Masks + Vaccination Campaign",
-                     f"{RESULTS_DIR}/test2_all_combinations/c6_masks_vaccination.png")
+                     f"{RESULTS_DIR}/test2_all_combinations/c6_masks_vaccination.png",intervention_day=3)
     
     # C7: Distancing + Vaccination
     print("\n[C7] Distancing + Vaccination")
@@ -323,7 +324,7 @@ def test2_all_combinations():
         "recovered": data["Recovered"].tolist(),
     }
     plot_single_seir(results_dict["C7: Distancing + Vaccination"], "C7: Distancing + Vaccination Campaign",
-                     f"{RESULTS_DIR}/test2_all_combinations/c7_distancing_vaccination.png")
+                     f"{RESULTS_DIR}/test2_all_combinations/c7_distancing_vaccination.png",intervention_day=3)
     
     # C8: All three interventions
     print("\n[C8] All Three Interventions")
@@ -343,9 +344,9 @@ def test2_all_combinations():
         "recovered": data["Recovered"].tolist(),
     }
     plot_single_seir(results_dict["C8: All Three"], "C8: Masks + Distancing + Vaccination",
-                     f"{RESULTS_DIR}/test2_all_combinations/c8_all_three.png")
+                     f"{RESULTS_DIR}/test2_all_combinations/c8_all_three.png",intervention_day=3)
     
-    # Combined plot (2x4 grid)
+    # Combined plot 
     plot_seir_comparison(results_dict, "Test 2: Multi-Classroom - All Intervention Combinations",
                         f"{RESULTS_DIR}/test2_all_combinations/combined_all_combinations.png")
     

@@ -20,16 +20,16 @@ class SchoolModel(Model):
         self,
         students_per_class=20,
         num_classes=3,
-        beta=0.08,
+        beta=0.075,
         gamma=0.1,
         incubation_days=2,
-        initial_infected=2,
-        cross_class_mixing_rate=0.05,
-        seed=47,
+        initial_infected=4,
+        cross_class_mixing_rate=0.06,
+        seed=42,
         # Intervention parameters
         vaccination_rate=0.0,
         vaccine_efficacy=0.7,
-        infection_radius_cells=2,
+        infection_radius_cells=3,
         masks_start_day=0,
         masks_protection=0.7,
         distancing_start_day=0,
@@ -39,9 +39,6 @@ class SchoolModel(Model):
     ):
        
         super().__init__(seed=seed)
-        if num_classes not in [1, 2, 3]:
-            raise ValueError("num_classes must be 1, 2, or 3")
-        
         self.num_classes = num_classes
         self.students_per_class = students_per_class
         self.num_students = students_per_class * num_classes
@@ -164,7 +161,6 @@ class SchoolModel(Model):
         """Execute one model timestep (1 day)"""
         self.current_step += 1
 
-
         for intervention in self.interventions:
             if hasattr(intervention, 'apply_daily'):
                 intervention.apply_daily(self)
@@ -211,7 +207,7 @@ class SchoolModel(Model):
                 if a.classroom_id != s_agent.classroom_id
             ]
             
-            # Each infectious has cross_class_mixing_rate chance of contact
+            # Each infectious has cross_class_mixing_rate chance of contact with this susceptible student
             for inf_agent in other_class_infectious:
                 if self.random.random() < self.cross_class_mixing_rate:
                     effective_beta = self.get_effective_beta()

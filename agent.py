@@ -75,7 +75,7 @@ class PersonAgent(Agent):
                 pos for pos in possible_moves if x_min <= pos[0] <= x_max
             ]
             if classroom_moves:
-                # Check if distancing is active
+                # Distancing intervention is modelled as an active intervention with a reduction_factor
                 distancing_active = any(
                     hasattr(i, 'reduction_factor') and i.is_active(self.model.current_step)
                     for i in self.model.interventions
@@ -155,6 +155,7 @@ class PersonAgent(Agent):
                     
                     # Apply distance-weighted transmission
                     beta_ij = effective_beta * dist_mult
+                    # Combine independent infection risks from each infectious neighbor
                     prob_stay_susceptible *= (1 - beta_ij)
                 
                 # Calculate infection probability

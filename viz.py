@@ -5,6 +5,7 @@ from agent import PersonAgent, HealthState
 from model import SchoolModel
 import matplotlib.patches as patches
 
+
 STATE_COLORS = {
     "Susceptible": "#1f77b4",
     "Exposed": "#ff7f0e",
@@ -12,7 +13,7 @@ STATE_COLORS = {
     "Recovered": "#2ca02c",
 }
 
-
+# How the agents look in the simualation
 def agent_portrayal(agent):
     if not isinstance(agent, PersonAgent):
         return None
@@ -36,6 +37,7 @@ def agent_portrayal(agent):
         linewidths=1,
     )
 
+# Graphs
 def post_process_grid(ax):
     ax.set_aspect("equal")
     ax.set_xticks([])
@@ -71,7 +73,7 @@ def post_process_grid(ax):
 
 
 
-
+# Sliders
 model_params = {
     "students_per_class": {
         "type": "SliderInt",
@@ -91,7 +93,7 @@ model_params = {
     },
     "cross_class_mixing_rate": {
         "type": "SliderFloat",
-        "value": 0.05,
+        "value": 0.06,
         "label": "Cross-Class Mixing Rate",
         "min": 0.0,
         "max": 0.2,
@@ -99,7 +101,7 @@ model_params = {
     },
     "initial_infected": {
         "type": "SliderInt",
-        "value": 2,
+        "value": 4,
         "label": "Initial Infected",
         "min": 1,
         "max": 10,
@@ -107,7 +109,7 @@ model_params = {
     },
     "beta": {
         "type": "SliderFloat",
-        "value": 0.08,
+        "value": 0.075,
         "label": "Infection Rate (beta)",
         "min": 0.0,
         "max": 0.15,
@@ -147,7 +149,7 @@ model_params = {
     },    
     "infection_radius_cells": {
         "type": "SliderInt",
-        "value": 2,
+        "value": 3,
         "label": "Infection Radius (cells)",
         "min": 1,
         "max": 4,
@@ -210,7 +212,7 @@ model_params = {
         "step": 1,
     },
 }
-
+# Create model and run
 model = SchoolModel()
 
 renderer = SpaceRenderer(model, backend="matplotlib")
