@@ -12,15 +12,17 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
+In our project Python version: 3.11.9 was used
+
 ## Project Structure
 
 ```
-agent.py # PersonAgent with SEIR and movement
-model.py # SchoolModel, classroom layout, mixing logic
-intervention.py # Masks, distancing and vaccination interventions
-viz.py # Solara/Mesa interactive visualization
-experiments.py # Experiments and scenario runner
-correctness.py # Validation against real outbreak data
+agent.py         # PersonAgent with SEIR and movement
+model.py         # SchoolModel, classroom layout, mixing logic
+intervention.py  # Masks, distancing and vaccination interventions
+viz.py           # Solara/Mesa interactive visualization
+experiments.py   # Experiments and scenario runner
+correctness.py   # Validation against real outbreak data
 requirements.txt # Dependencies
 ```
 
