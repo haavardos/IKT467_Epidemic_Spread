@@ -55,36 +55,36 @@ python correctness.py
 
 ## Model Parameters
 
-students_per_class: Number of students assigned to each classroom.
+**students_per_class:** Number of students assigned to each classroom.
 
-num_classes: How many classrooms the school contains.
+**num_classes:** How many classrooms the school contains.
 
-cross_class_mixing_rate: Probability of random contact between students from different classrooms.
+**cross_class_mixing_rate:** Probability of random contact between students from different classrooms.
 
-initial_infected: Number of students starting in the infectious state at day 0.
+**initial_infected:** Number of students starting in the infectious state at day 0.
 
-beta: Base probability of transmission per contact.
+**beta:** Base probability of transmission per contact.
 
-gamma: Recovery rate, determines the duration of the infectious period.
+**gamma:** Recovery rate, determines the duration of the infectious period.
 
-incubation_days: Days an exposed agent stays non-infectious before becoming infectious.
+**incubation_days:** Days an exposed agent stays non-infectious before becoming infectious.
 
-vaccination_rate: Fraction of students initially vaccinated when the model starts.
+**vaccination_rate:** Fraction of students initially vaccinated when the model starts.
 
-vaccine_efficacy: Reduction in infection probability for vaccinated agents.
+**vaccine_efficacy:** Reduction in infection probability for vaccinated agents.
 
-infection_radius_cells: Maximum grid distance at which transmission is possible.
+**infection_radius_cells:** Maximum grid distance at which transmission is possible.
 
-masks_start_day: Day the mask intervention begins (0 disables it).
+**masks_start_day:** Day the mask intervention begins (0 disables it).
 
-masks_protection: Reduction factor applied to transmission probability when masks are active.
+**masks_protection:** Reduction factor applied to transmission probability when masks are active.
 
-distancing_start_day: Day distancing begins (0 disables it).
+**distancing_start_day:** Day distancing begins (0 disables it).
 
-distancing_reduction: Reduction in effective transmission under distancing.
+**distancing_reduction:** Reduction in effective transmission under distancing.
 
-vaccination_campaign_start_day: Day the dynamic vaccination campaign begins (0 disables it).
+**vaccination_campaign_start_day:** Day the dynamic vaccination campaign begins (0 disables it).
 
-vaccination_daily_coverage: Fraction of susceptible agents vaccinated per day during the campaign.
+**vaccination_daily_coverage:** Fraction of susceptible agents vaccinated per day during the campaign.
 
-seed: Random seed ensuring reproducible simulations.
+**seed:** Random seed ensuring reproducible simulations.
